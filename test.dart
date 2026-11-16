@@ -14,6 +14,12 @@ void main() {
     }
   } else {
     double x = -b / a;
-    print("The value of x=$x");
+    print("x=$x");
   }
+
+  for(int i = 0; i<=10 ; i++) {
+    print("2 * ${i} = ${i*2}");
+  }
+
+ 
 }

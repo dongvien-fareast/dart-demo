@@ -9,8 +9,27 @@ class ProductManagement {
       x.display();
     }
   }
+
+  List<Product> search(String kw) {
+    return this._ds.where((p) {
+      return p._name.contains(kw);
+    }).toList();
+  }
+
   void sort() {
     this._ds.sort((p1,p2) => -p1._price.compareTo(p2._price));
+  }
+
+  void remove (String name) {
+    int idx = this._ds.indexWhere((p) {
+      return p._name.compareTo(name) == 0;
+    });
+    if (idx < 0) {
+      print("Not found");
+    }
+    else {
+      this._ds.removeAt(idx);
+    }
   }
 }
 

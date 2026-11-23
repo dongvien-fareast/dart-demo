@@ -1,4 +1,22 @@
 import 'dart:math';
+
+class PsManage {
+  List<PhanSo> _ds = [];
+
+  void add(PhanSo p) {
+    this._ds.add(p);
+  }
+
+  void display() {
+    for(var x in this._ds)
+      x.display();
+  }
+
+  void sort() {
+    this._ds.sort((p1,p2) => p1.compare(p2));
+  }
+}
+
 class PhanSo {
   int _tu;
   int _mau;
@@ -38,10 +56,21 @@ class PhanSo {
     int m = this._mau * p._mau;
 
     return PhanSo(t,m);
-  }  
+  }
+
+  int compare(PhanSo p) {
+    double v1 = this._tu/this._mau;
+    double v2 = p._tu/p._mau;
+    return v1.compareTo(v2);
+  }
 }
 
 void main() {
+    PsManage m = PsManage();
+    m.add(PhanSo(2,3));
+    m.add(PhanSo(-4,5));
+    m.add(PhanSo(6,-8));
+    m.add(PhanSo(-6,-20));
 
     // var p1 = PhanSo(2,3);
     // p1.tu = 5;
@@ -69,5 +98,11 @@ void main() {
   }
   t.display();
   t.rutgon().display();
+
+  m.display();
+  print("_______");
+  m.sort();
+  m.display();
+  
 
 }

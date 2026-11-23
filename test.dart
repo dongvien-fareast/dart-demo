@@ -36,4 +36,14 @@ void main() {
   }
   print("f($x) = $f");
 
+  var p1 = (4,5);
+  var p2= (5,6);
+
+  
+
+  var t = (p1.$1 * p2.$2) + (p2.$1 + p1.$2);
+  var m = p1.$2 * p2.$2;
+
+  print("Result: ${t} / ${m}");
+
 }
